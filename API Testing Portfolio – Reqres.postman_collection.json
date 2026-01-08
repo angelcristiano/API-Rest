@@ -1,0 +1,163 @@
+{
+	"info": {
+		"_postman_id": "0508c84a-b4e6-4be0-b876-c5ddfbabc143",
+		"name": "API Testing Portfolio – Reqres",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "51325619",
+		"_collection_link": "https://angelcristiano-8683583.postman.co/workspace/angel's-Workspace~210d7f58-1930-4da9-8b7f-30c9edeccf64/collection/51325619-0508c84a-b4e6-4be0-b876-c5ddfbabc143?action=share&source=collection_link&creator=51325619"
+	},
+	"item": [
+		{
+			"name": "GET Test",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Status code correcto\r",
+							"pm.test(\"GET - Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"}); \r",
+							"\r",
+							"// 2. Tiempo de respuesta aceptable\r",
+							"pm.test(\"GET - Response time is under 800ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(800);\r",
+							"});\r",
+							"\r",
+							"// 3. Validar que la respuesta es JSON\r",
+							"pm.test(\"GET - Response is JSON\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validar estructura básica del response\r",
+							"if (pm.response.headers.get(\"Content-Type\").includes(\"application/json\")) {\r",
+							"    let jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.test(\"GET - Response has expected properties\", function () {\r",
+							"        pm.expect(jsonData).to.have.property(\"userId\");\r",
+							"        pm.expect(jsonData).to.have.property(\"id\");\r",
+							"        pm.expect(jsonData).to.have.property(\"title\");\r",
+							"        pm.expect(jsonData).to.have.property(\"body\");\r",
+							"    });\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "Content-Type",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST Test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Status code correcto para creación\r",
+							"pm.test(\"POST - Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"// 2. Validar que la respuesta es JSON\r",
+							"pm.test(\"POST - Response is JSON\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validar que el recurso fue creado\r",
+							"if (pm.response.headers.get(\"Content-Type\").includes(\"application/json\")) {\r",
+							"    let jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.test(\"POST - Created resource contains sent data\", function () {\r",
+							"        pm.expect(jsonData.title).to.eql(\"QA Automation Test\");\r",
+							"        pm.expect(jsonData.body).to.eql(\"Testing POST endpoint with Postman\");\r",
+							"        pm.expect(jsonData.userId).to.eql(1);\r",
+							"    });\r",
+							"\r",
+							"    pm.test(\"POST - Response contains generated id\", function () {\r",
+							"        pm.expect(jsonData).to.have.property(\"id\");\r",
+							"    });\r",
+							"}\r",
+							"\r",
+							"// 4. Guardar ID como variable de entorno (nivel PRO)\r",
+							"if (pm.response.headers.get(\"Content-Type\").includes(\"application/json\")) {\r",
+							"    pm.environment.set(\"createdPostId\", pm.response.json().id);\r",
+							"}\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"QA Automation Test\",\r\n  \"body\": \"Testing POST endpoint with Postman\",\r\n  \"userId\": 1\r\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}",
+					"host": [
+						"{{base_url}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
